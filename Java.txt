@@ -1,0 +1,1179 @@
+Code 1:
+
+import java.util.Scanner;
+
+class Student {
+    int rollNo;
+    double percent;
+    String name;
+
+    void getDetails() {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Roll Number: ");
+        rollNo = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        System.out.print("Enter Name: ");
+        name = sc.nextLine();
+
+        System.out.print("Enter Percentage: ");
+        percent = sc.nextDouble();
+    }
+
+    void displayDetails() {
+        System.out.println("\n--- Student Details ---");
+        System.out.println("Roll No: " + rollNo);
+        System.out.println("Name   : " + name);
+        System.out.println("Percent: " + percent + "%");
+    }
+}
+
+public class StudentDemo {
+    public static void main(String[] args) {
+        Student s1 = new Student();
+        s1.getDetails();
+        s1.displayDetails();
+    }
+}
+
+
+Code 2:
+
+Create a class named Student that has fields for an ID number, number of credit hours earned, and number of points earned. (For example, many schools compute grade point averages based on a scale of 4, so a three-credit-hour class in which a student earns an A is worth 12 points.)
+
+Include methods to assign values to all fields. A Student also has a field for grade point average. Include a method to compute the grade point average field by dividing points by credit hours earned. Write methods to display the values in each Student field. Save this class as Student.java.
+
+Write a class named ShowStudent that instantiates a Student object from the class you created and assign values to its fields. Compute the Student grade point average, and then display all the values associated with the Student.
+
+Save the application as ShowStudent.java. 
+
+
+// Student.java
+public class Student {
+    // Fields (Data Members)
+    private int studentId;
+    private int creditHours;
+    private int points;
+    private double gradePointAverage;
+
+    // Default Constructor
+    public Student() {
+        studentId = 9999;
+        points = 12;
+        creditHours = 3;
+        computeGPA(); // GPA = 12 / 3 = 4.0
+    }
+
+    // Method to assign values to fields
+    public void setStudentData(int id, int credits, int points) {
+        this.studentId = id;
+        this.creditHours = credits;
+        this.points = points;
+    }
+
+    // Method to compute GPA
+    public void computeGPA() {
+        if (creditHours != 0)
+            gradePointAverage = (double) points / creditHours;
+        else
+            gradePointAverage = 0.0;
+    }
+
+    // Method to display all values
+    public void displayStudentData() {
+        System.out.println("Student ID: " + studentId);
+        System.out.println("Credit Hours: " + creditHours);
+        System.out.println("Points Earned: " + points);
+        System.out.println("Grade Point Average: " + gradePointAverage);
+        System.out.println("----------------------------------");
+    }
+}
+
+Code 3
+
+Create a class Employee that demonstrates constructor overloading: Data members: empId, empName, salary Constructors: No-argument constructor (initialize with default values) Two-argument constructor (empId, empName) Three-argument constructor (empId, empName, salary) A method display() to print employee details. Create another class MathOperations with overloaded methods: multiply(int a, int b) → product of two integers multiply(double a, double b) → product of two decimals multiply(int a, int b, int c) → product of three integers In the main() method: Create multiple Employee objects using different constructors Call different multiply() methods with different parameters write a java code
+
+// Employee class demonstrating constructor overloading
+class Employee {
+    int empId;
+    String empName;
+    double salary;
+
+    // No-argument constructor
+    Employee() {
+        empId = 0;
+        empName = "Not Assigned";
+        salary = 0.0;
+    }
+
+    // Two-argument constructor
+    Employee(int empId, String empName) {
+        this.empId = empId;
+        this.empName = empName;
+        this.salary = 0.0; // default salary
+    }
+
+    // Three-argument constructor
+    Employee(int empId, String empName, double salary) {
+        this.empId = empId;
+        this.empName = empName;
+        this.salary = salary;
+    }
+
+    // Method to display employee details
+    void display() {
+        System.out.println("Employee ID: " + empId);
+        System.out.println("Employee Name: " + empName);
+        System.out.println("Salary: " + salary);
+        System.out.println("---------------------------");
+    }
+}
+
+// MathOperations class demonstrating method overloading
+class MathOperations {
+
+    // multiply() with two integers
+    int multiply(int a, int b) {
+        return a * b;
+    }
+
+    // multiply() with two doubles
+    double multiply(double a, double b) {
+        return a * b;
+    }
+
+    // multiply() with three integers
+    int multiply(int a, int b, int c) {
+        return a * b * c;
+    }
+}
+
+// Main class
+public class Main {
+    public static void main(String[] args) {
+        // Creating Employee objects using different constructors
+        Employee e1 = new Employee();
+        Employee e2 = new Employee(101, "Srushti");
+        Employee e3 = new Employee(102, "Rohan", 55000.50);
+
+        // Displaying employee details
+        e1.display();
+        e2.display();
+        e3.display();
+
+        // Creating MathOperations object
+        MathOperations math = new MathOperations();
+
+        // Calling overloaded multiply() methods
+        System.out.println("Multiply (int, int): " + math.multiply(5, 10));
+        System.out.println("Multiply (double, double): " + math.multiply(4.5, 2.2));
+        System.out.println("Multiply (int, int, int): " + math.multiply(2, 3, 4));
+    }
+}
+
+Code 4: 
+
+Area
+
+// Demonstration of method overloading
+class OverloadDemo
+{
+    void area(int side) // Area of a square
+    {
+        System.out.println(side * side);
+    }
+
+    int area(int l, int b) // Area of rectangle
+    {
+        return (l * b); // returned to main
+    }
+
+    double area(int l, double b)
+    {
+        return (l * b);
+    }
+
+    double area(double l, int b)
+    {
+        return (l * b);
+    }
+
+    double area(int a, int b, int c) // Area of triangle by Heron's formula
+    {
+        double s = (a + b + c) / 2.0;
+        return (Math.sqrt(s * (s - a) * (s - b) * (s - c)));
+    }
+
+    public static void main(String a[])
+    {
+        OverloadDemo d = new OverloadDemo();
+        d.area(3);
+
+        int x = d.area(3, 4);
+        System.out.println("Area is " + x);
+
+        System.out.println("Area is " + d.area(3, 4, 5));
+        System.out.println("Area is " + d.area(2, 3.5));
+        System.out.println("Area is " + d.area(2.5, 3));
+    }
+}
+
+Code 5: 
+
+Create a class named Student that has fields for an ID number, number of credit hours earned, and number of points earned. (For example, many schools compute grade point averages based on a scale of 4, so a three-credit-hour class in which a student earns an A is worth 12 points.) Include methods to assign values to all fields. A Student also has a field for grade point average. Include a method to compute the grade point average field by dividing points by credit hours earned. (i.e. grade_point_average = points/credit_hours) Write methods to display the values in each Student field. Save this class as Student.java. - Write a class named ShowStudent that instantiates a Student object from the class you created and assign values to its fields. Compute the Student grade point average, and then display all the values associated with the Student. Save the application as ShowStudent.java. - Create a constructor for the Student class you created. The constructor should initialize each S...
+
+// Student.java
+public class Student {
+    // Fields (Data Members)
+    private int studentId;
+    private int creditHours;
+    private int points;
+    private double gradePointAverage;
+
+    // Default Constructor
+    public Student() {
+        studentId = 9999;
+        points = 12;
+        creditHours = 3;
+        computeGPA(); // GPA = 12 / 3 = 4.0
+    }
+
+    // Method to assign values to fields
+    public void setStudentData(int id, int credits, int points) {
+        this.studentId = id;
+        this.creditHours = credits;
+        this.points = points;
+    }
+
+    // Method to compute GPA
+    public void computeGPA() {
+        if (creditHours != 0)
+            gradePointAverage = (double) points / creditHours;
+        else
+            gradePointAverage = 0.0;
+    }
+
+    // Method to display all values
+    public void displayStudentData() {
+        System.out.println("Student ID: " + studentId);
+        System.out.println("Credit Hours: " + creditHours);
+        System.out.println("Points Earned: " + points);
+        System.out.println("Grade Point Average: " + gradePointAverage);
+        System.out.println("----------------------------------");
+    }
+}
+
+						AND
+
+
+// ShowStudent.java
+public class ShowStudent {
+    public static void main(String[] args) {
+        // Create a Student object
+        Student s1 = new Student();
+
+        // Assign values
+        s1.setStudentData(1234, 15, 45);
+
+        // Compute GPA
+        s1.computeGPA();
+
+        // Display details
+        s1.displayStudentData();
+    }
+}
+
+
+// ShowStudent2.java
+public class ShowStudent2 {
+    public static void main(String[] args) {
+        // Create a Student object using the default constructor
+        Student s2 = new Student();
+
+        // Display the default initialized values
+        System.out.println("Displaying default constructor values:");
+        s2.displayStudentData();
+    }
+}
+
+Code 6: 
+
+Create a class named Billing that includes three overloaded computeBill() methods for a photo book store. When computeBill() receives a single parameter, it represents the price of one photo book ordered. Add 8% tax, and return the total due. When computeBill() receives two parameters, they represent the price of a photo book and the quantity ordered. Multiply the two values, add 8% tax, and return the total due. When computeBill() receives three parameters, they represent the price of a photo book, the quantity ordered, and a coupon value. Multiply the quantity and price, reduce the result by the coupon value, and then add 8% tax and return the total due. Write a main() method that tests all three overloaded methods. Save the application as Billing.java.
+
+// Demonstration of method overloading for a photo book store
+class Billing {
+
+    // Method 1: One parameter (price of one book)
+    double computeBill(double price) {
+        double total = price + (price * 0.08);
+        return total;
+    }
+
+    // Method 2: Two parameters (price and quantity)
+    double computeBill(double price, int quantity) {
+        double total = price * quantity;
+        total += total * 0.08;
+        return total;
+    }
+
+    // Method 3: Three parameters (price, quantity, coupon value)
+    double computeBill(double price, int quantity, double coupon) {
+        double total = (price * quantity) - coupon;
+        total += total * 0.08;
+        return total;
+    }
+
+    public static void main(String[] args) {
+        Billing b = new Billing();
+
+        // Testing all three methods
+        System.out.println("Total for one book: $" + b.computeBill(50.0));
+        System.out.println("Total for multiple books: $" + b.computeBill(50.0, 3));
+        System.out.println("Total with coupon: $" + b.computeBill(50.0, 3, 20.0));
+    }
+}
+
+Code 7:
+
+To encourage good grades, Hermosa High School has decided to award each student a bookstore credit that is 10 times the student’s grade point average. In other words, a student with a 3.2 grade point average receives a $32 credit. Create a class that prompts a student for a name and grade point average, and then passes the values to a method that displays a descriptive message. The message uses the student’s name, echoes the grade point average, and computes and displays the credit. Save the application as BookstoreCredit.java.
+
+import java.util.Scanner;
+
+public class BookstoreCredit {
+
+    // Method to display message and compute credit
+    public static void displayCredit(String name, double gpa) {
+        double credit = gpa * 10;
+        System.out.println("----------------------------------");
+        System.out.println("Student Name: " + name);
+        System.out.println("Grade Point Average: " + gpa);
+        System.out.println("Bookstore Credit Awarded: $" + credit);
+        System.out.println("----------------------------------");
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Taking user input
+        System.out.print("Enter Student Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Grade Point Average: ");
+        double gpa = sc.nextDouble();
+
+        // Calling the method
+        displayCredit(name, gpa);
+
+        sc.close();
+    }
+}
+
+Code 8:
+
+Create a class named Poem that contains fields for the name of the poem and the number of lines in it. Include a constructor that requires values for both fields. Also include get methods to retrieve field values. Create three subclasses: Couplet, Limerick, and Haiku. The constructor for each subclass requires only a title; the lines field is set using a constant value. A couplet has two lines, a limerick has five lines, and a haiku has three lines. Create an application that demonstrates usage of an object of each type. Save the files as Poem.java, Couplet.java, Limerick.java, Haiku.java, and DemoPoems.java
+
+public class Poem {
+    private String name;
+    private int lines;
+
+    // Constructor that requires both values
+    public Poem(String name, int lines) {
+        this.name = name;
+        this.lines = lines;
+    }
+
+    // Getter methods
+    public String getName() {
+        return name;
+    }
+
+    public int getLines() {
+        return lines;
+    }
+
+    // Display method
+    public void display() {
+        System.out.println("Poem Title: " + name);
+        System.out.println("Number of Lines: " + lines);
+        System.out.println("----------------------------------");
+    }
+}
+
+public class Couplet extends Poem {
+    private static final int LINES = 2;
+
+    // Constructor that sets number of lines to 2
+    public Couplet(String title) {
+        super(title, LINES);
+    }
+}
+
+public class Limerick extends Poem {
+    private static final int LINES = 5;
+
+    // Constructor that sets number of lines to 5
+    public Limerick(String title) {
+        super(title, LINES);
+    }
+}
+
+public class Haiku extends Poem {
+    private static final int LINES = 3;
+
+    // Constructor that sets number of lines to 3
+    public Haiku(String title) {
+        super(title, LINES);
+    }
+}
+
+public class DemoPoems {
+    public static void main(String[] args) {
+
+        // Create objects of each type
+        Couplet couplet = new Couplet("Love and Life");
+        Limerick limerick = new Limerick("The Wise Owl");
+        Haiku haiku = new Haiku("Autumn Breeze");
+
+        // Display poem details
+        System.out.println("----- Poem Collection -----");
+        couplet.display();
+        limerick.display();
+        haiku.display();
+    }
+}
+
+Code 9:
+
+Demonstrate that a derived-class constructor cannot catch exceptions thrown by its base-class constructor.
+
+// Demonstration that a derived-class constructor cannot catch exceptions
+// thrown by its base-class constructor
+
+class Base {
+    Base() throws Exception {
+        System.out.println("Base class constructor");
+        throw new Exception("Exception thrown from Base class constructor");
+    }
+}
+
+class Derived extends Base {
+    Derived() throws Exception {
+        try {
+            System.out.println("Derived class constructor");
+        } catch (Exception e) {
+            // This catch block will NOT catch exception thrown by Base constructor
+            System.out.println("Caught in Derived: " + e);
+        }
+    }
+}
+
+public class TestConstructorException {
+    public static void main(String[] args) {
+        try {
+            Derived d = new Derived();
+        } catch (Exception e) {
+            System.out.println("Caught in main: " + e);
+        }
+    }
+}
+
+Code 10:
+
+Merlin
+
+ index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Greeting Form</title>
+</head>
+<body>
+    <form action="Hello" method="get">
+        <label>If you don't mind me asking, what is your name?</label>
+        <input type="text" name="name">
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
+hello.java
+
+import java.io.*;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+
+public class Hello extends HttpServlet {
+    public void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        response.setContentType("text/html");
+        PrintWriter out = response.getWriter();
+
+        String name = request.getParameter("name");
+
+        out.println("<html><body>");
+        if (name != null && !name.trim().isEmpty()) {
+            out.println("Hello, " + name);
+        } else {
+            out.println("Hello, stranger!");
+        }
+        out.println("</body></html>");
+    }
+}
+
+web .xml  
+
+Code 11:
+
+JSP program to display current date and time
+
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Current Date and Time</title>
+</head>
+<body>
+    <h2>Current Date and Time:</h2>
+    <%
+        java.util.Date date = new java.util.Date();
+        out.println("<h3>" + date.toString() + "</h3>");
+    %>
+</body>
+</html>
+
+Code 12:
+
+Web application to accept user details and display them using JSP
+
+ userinfo.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Information Form</title>
+</head>
+<body>
+    <h2>Enter Your Details</h2>
+    <form action="userinfo.jsp" method="post">
+        Name: <input type="text" name="name" required><br><br>
+        Birth Date: <input type="date" name="birthdate" required><br><br>
+        Email Address: <input type="email" name="email" required><br><br>
+        Lucky Number: <input type="number" name="luckynum" required><br><br>
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
+
+userinfo.jsp
+
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Information</title>
+</head>
+<body>
+    <h2>User Information</h2>
+    <%
+        // Retrieving data from form
+        String name = request.getParameter("name");
+        String birthDate = request.getParameter("birthdate");
+        String email = request.getParameter("email");
+        String luckyStr = request.getParameter("luckynum");
+
+        // Type conversion
+        int luckyNumber = Integer.parseInt(luckyStr);
+    %>
+
+    <ul>
+        <li><b>Name:</b> <%= name %></li>
+        <li><b>BirthDate:</b> <%= birthDate %></li>
+        <li><b>Email:</b> <%= email %></li>
+        <li><b>Lucky:</b> <%= luckyNumber %></li>
+    </ul>
+</body>
+</html>
+
+Code 13:
+
+HTML: ● A &lt;p&gt; tag to display the quote (no &lt;div&gt; container required). ● A button labeled &quot;New Quote&quot; to generate a new quote. CSS: ● Center the text on the page. ● Style the button with padding, font-size, and cursor pointer. ● Optionally, change the color of the quote dynamically with each new quote. JavaScript: ● Store at least 5–10 quotes in an array. ● Write a function that: o Picks a random quote from the array. o Updates the &lt;p&gt; tag with the new quote when the button is clicked. o Optionally changes the quote’s text color randomly
+
+HTML (index.html)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Quote Generator</title>
+  <link rel="stylesheet" href="style.css"> <!-- Link to external CSS -->
+</head>
+<body>
+
+  <p id="quote">Click the button to see a new quote!</p>
+
+  <button onclick="generateQuote()">New Quote</button>
+
+  <script src="script.js"></script> <!-- Link to external JS -->
+</body>
+</html>
+
+CSS (style.css)
+/* Center the text on the page */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background-color: #f0f8ff;
+}
+
+/* Style the quote text */
+p {
+  font-size: 1.5em;
+  font-style: italic;
+  margin: 20px;
+  transition: color 0.5s ease;
+}
+
+/* Style the button */
+button {
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #005fa3;
+}
+
+JavaScript (script.js)
+// Store quotes in an array
+const quotes = [
+  "The best way to predict the future is to create it.",
+  "Believe you can and you're halfway there.",
+  "Success is not final; failure is not fatal: It is the courage to continue that counts.",
+  "Do what you can, with what you have, where you are.",
+  "In the middle of every difficulty lies opportunity.",
+  "Act as if what you do makes a difference. It does.",
+  "If you want to lift yourself up, lift up someone else.",
+  "Your time is limited, don’t waste it living someone else’s life.",
+  "The only way to do great work is to love what you do.",
+  "Dream big and dare to fail."
+];
+
+// Function to pick a random quote and display it
+function generateQuote() {
+  const randomIndex = Math.floor(Math.random() * quotes.length);
+  const quoteElement = document.getElementById("quote");
+  quoteElement.textContent = quotes[randomIndex];
+
+  // Optionally change quote color randomly
+  const randomColor = `hsl(${Math.random() * 360}, 70%, 50%)`;
+  quoteElement.style.color = randomColor;
+}
+
+Code 14:
+
+“To-Do List” project split into three separate files (HTML, CSS, and JavaScript) that matches all your given requirements 👇
+
+HTML (index.html)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple To-Do List</title>
+  <link rel="stylesheet" href="style.css"> <!-- Link to CSS -->
+</head>
+<body>
+
+  <h1>My To-Do List</h1>
+
+  <!-- Input field and button -->
+  <input type="text" id="taskInput" placeholder="Enter a new task">
+  <button onclick="addTask()">Add Task</button>
+
+  <!-- Unordered list to display tasks -->
+  <ul id="taskList"></ul>
+
+  <script src="script.js"></script> <!-- Link to JS -->
+</body>
+</html>
+
+CSS (style.css)
+/* General page styling */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f0f8ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 50px;
+}
+
+/* Input field styling */
+input[type="text"] {
+  padding: 10px;
+  font-size: 1em;
+  width: 250px;
+  border: 2px solid #0078d7;
+  border-radius: 5px;
+  outline: none;
+}
+
+/* Add Task button styling */
+button {
+  padding: 10px 15px;
+  margin-left: 10px;
+  font-size: 1em;
+  background-color: #0078d7;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #005fa3;
+}
+
+/* Task list styling */
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 20px;
+  width: 300px;
+}
+
+li {
+  background: #fff;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+/* Completed tasks have a line-through */
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* Remove button styling */
+.remove-btn {
+  background: crimson;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  background: darkred;
+}
+
+ JavaScript (script.js)
+// Function to add a new task
+function addTask() {
+  const taskInput = document.getElementById("taskInput");
+  const taskList = document.getElementById("taskList");
+  const taskText = taskInput.value.trim();
+
+  if (taskText === "") {
+    alert("Please enter a task!");
+    return;
+  }
+
+  // Create new list item
+  const li = document.createElement("li");
+  li.textContent = taskText;
+
+  // Add event to toggle completion
+  li.addEventListener("click", function () {
+    li.classList.toggle("completed");
+  });
+
+  // Create remove button
+  const removeBtn = document.createElement("button");
+  removeBtn.textContent = "Remove";
+  removeBtn.className = "remove-btn";
+
+  // Remove task on button click
+  removeBtn.addEventListener("click", function (e) {
+    e.stopPropagation(); // Prevent triggering the toggle event
+    li.remove();
+  });
+
+  // Append button to list item
+  li.appendChild(removeBtn);
+
+  // Add list item to the list
+  taskList.appendChild(li);
+
+  // Clear input
+  taskInput.value = "";
+}			
+
+
+Code 15:
+
+bakery
+
+// Program to calculate the subtotal cost of donuts
+
+function calculateSubtotal(quantity, pricePerDonut) {
+  let numberOfDonuts;
+
+  // If quantity is "dozen", convert it to 12
+  if (quantity.toLowerCase() === "dozen") {
+    numberOfDonuts = 12;
+  } else {
+    numberOfDonuts = Number(quantity);
+  }
+
+  // Calculate subtotal
+  const subtotal = numberOfDonuts * pricePerDonut;
+  console.log(`Subtotal = ${subtotal}`);
+}
+
+// Example Inputs
+calculateSubtotal("dozen", 10);  // Output: Subtotal = 120
+calculateSubtotal(5, 10);        // Output: Subtotal = 50
+
+Code 16:
+
+true false
+
+// Function to check if two strings are anagrams
+function areAnagrams(str1, str2) {
+  // Step 1: Remove spaces and convert to lowercase
+  const normalize = str => str.replace(/\s+/g, '').toLowerCase();
+
+  const s1 = normalize(str1);
+  const s2 = normalize(str2);
+
+  // Step 2: If lengths differ, they can’t be anagrams
+  if (s1.length !== s2.length) {
+    return false;
+  }
+
+  // Step 3: Sort the characters and compare
+  const sorted1 = s1.split('').sort().join('');
+  const sorted2 = s2.split('').sort().join('');
+
+  return sorted1 === sorted2;
+}
+
+// Example usage
+console.log(areAnagrams("listen", "silent")); // true
+console.log(areAnagrams("hello", "world"));   // false
+console.log(areAnagrams("Debit Card", "Bad Credit")); // true
+console.log(areAnagrams("School Master", "The Classroom")); // true
+
+Code 17:
+
+Here’s your JavaScript program that prints numbers from 1 to 100 — replacing certain numbers with “Fizz” or “Buzz” as described 
+
+JavaScript Code (FizzBuzz Program)
+// Program to print numbers 1 to 100
+// Replace multiples of 3 with "Fizz" and multiples of 5 with "Buzz"
+
+for (let i = 1; i <= 100; i++) {
+  if (i % 3 === 0 && i % 5 === 0) {
+    console.log("FizzBuzz"); // Optional: for numbers divisible by both 3 and 5
+  } else if (i % 3 === 0) {
+    console.log("Fizz");
+  } else if (i % 5 === 0) {
+    console.log("Buzz");
+  } else {
+    console.log(i);
+  }
+}
+
+Code 18
+
+Here’s the complete JavaScript program to check for prime numbers and print all prime numbers between 1 and 50 👇
+
+JavaScript Code
+// Function to check if a number is prime
+function isPrime(num) {
+  if (num <= 1) return false; // 0 and 1 are not prime
+  if (num === 2) return true; // 2 is the smallest prime number
+
+  // Check divisibility from 2 to sqrt(num)
+  for (let i = 2; i <= Math.sqrt(num); i++) {
+    if (num % i === 0) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+// Print all prime numbers between 1 and 50
+console.log("Prime numbers between 1 and 50 are:");
+for (let i = 1; i <= 50; i++) {
+  if (isPrime(i)) {
+    console.log(i);
+  }
+}
+
+Code 20:
+
+animation
+
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Very cool animated text rotation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="spiral" class="spiral"></div>
+    <div id="spiral2" class="spiral"></div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+script.js
+let isFirefox = typeof InstallTrigger !== 'undefined';
+const words = "The Web Designer";
+
+let ANGLE = 360;
+const ANIMATION_DURATION = 4000;
+
+const animation = () => {
+  ANGLE -= 1; // Incremento do ângulo
+  document.querySelectorAll(".spiral *").forEach((el, i) => {
+    
+    const translateY = Math.sin(ANGLE * (Math.PI / 120)) * 100;
+    const scale = Math.cos(ANGLE * (Math.PI / 120)) * 0.5 + 0.5;
+    
+    
+    const offset = parseInt(el.dataset.offset);
+    const delay = i * (ANIMATION_DURATION / 16) - offset;
+
+    setTimeout(() => {
+      el.style.transform = `translateY(${translateY}px) scale(${scale})`;
+    }, delay);
+  });
+
+  requestAnimationFrame(animation);
+};
+
+const characters = words.split("").forEach((char, i) => {
+  const createElement = (offset) => {
+    const div = document.createElement("div");
+    div.innerText = char;
+    div.classList.add("character");
+    div.setAttribute("data-offset", offset);
+    div.style.animationDelay = `-${i * (ANIMATION_DURATION / 16) - offset}ms`
+    return div;
+  };
+
+  document.querySelector("#spiral").append(createElement(0));
+  document
+    .querySelector("#spiral2")
+    .append(createElement((isFirefox ? 1 : -1) * (ANIMATION_DURATION / 2)));
+});
+
+
+// @property CSS doesn't work in Firefox, so it must be animated using JavaScript.
+if(isFirefox){
+  animation();
+}
+
+style.css
+
+body, html{
+    height: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #040509;
+    overflow: hidden;
+    font-size: 62.5%
+  }
+  
+  /* The @property CSS at-rule is part of the CSS Houdini umbrella of APIs. It */
+  @property --angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+  }
+  
+  .spiral{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: absolute;
+    color: #e0ecef;
+    font-family: "sans-serif";
+  }
+  
+  @keyframes spiral{
+    0%{
+      --angle: 0deg;
+    }
+    100%{
+      --angle: 360deg;
+    }
+  }
+  
+  .character{
+    font-size: 2.8rem;
+    color: white;
+    text-transform: uppercase;
+    transform: translateY(calc(sin(var(--angle)) * 100px)) scale(calc(cos(var(--angle)) * 0.5 + 0.5));
+    animation: spiral 4s linear infinite;
+  }
+  
+  @media (max-width: 490px){
+    .character{
+      font-size: 2.2rem
+    }
+  }
+
+Code 21:
+
+Colour react
+
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  // useState hook to store the selected color
+  const [selectedColor, setSelectedColor] = useState("");
+
+  // Event handler for button click
+  const handleColorClick = (color) => {
+    setSelectedColor(color);
+  };
+
+  return (
+    <div className="App">
+      <h1>Color Selector 🎨</h1>
+      <div className="buttons">
+        <button
+          onClick={() => handleColorClick("Red")}
+          style={{ backgroundColor: "red" }}
+        >
+          Red
+        </button>
+
+        <button
+          onClick={() => handleColorClick("Blue")}
+          style={{ backgroundColor: "blue" }}
+        >
+          Blue
+        </button>
+
+        <button
+          onClick={() => handleColorClick("Green")}
+          style={{ backgroundColor: "green" }}
+        >
+          Green
+        </button>
+
+        <button
+          onClick={() => handleColorClick("Yellow")}
+          style={{ backgroundColor: "gold" }}
+        >
+          Yellow
+        </button>
+      </div>
+
+      {/* Conditionally render message */}
+      {selectedColor && (
+        <h2 style={{ color: selectedColor }}>
+          You selected {selectedColor}!
+        </h2>
+      )}
+    </div>
+  );
+}
+
+export default App;
+
+Code 22:
+
+Here’s a complete, simple, and clean React counter application using functional components and Hooks (useState) 👇
+
+React Counter App
+App.jsx
+import React, { useState } from "react";
+
+function CounterApp() {
+  // Declare a state variable 'count' with initial value 0
+  const [count, setCount] = useState(0);
+
+  // Functions to handle increment and decrement
+  const increase = () => setCount(count + 1);
+  const decrease = () => setCount(count - 1);
+
+  return (
+    <div style={{ textAlign: "center", marginTop: "80px" }}>
+      <h1>React Counter App</h1>
+
+      <h2 style={{ fontSize: "2rem", margin: "20px" }}>
+        Current Count: {count}
+      </h2>
+
+      <button
+        onClick={increase}
+        style={{
+          padding: "10px 20px",
+          fontSize: "18px",
+          margin: "10px",
+          cursor: "pointer",
+          backgroundColor: "green",
+          color: "white",
+          border: "none",
+          borderRadius: "8px",
+        }}
+      >
+        ➕ Increase
+      </button>
+
+      <button
+        onClick={decrease}
+        style={{
+          padding: "10px 20px",
+          fontSize: "18px",
+          margin: "10px",
+          cursor: "pointer",
+          backgroundColor: "crimson",
+          color: "white",
+          border: "none",
+          borderRadius: "8px",
+        }}
+      >
+        ➖ Decrease
+      </button>
+    </div>
+  );
+}
+
+export default CounterApp;
